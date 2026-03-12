@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Study Planner</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Segoe UI;
+            display: flex;
+            background: #f4f6fb;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: linear-gradient(180deg, #6a5acd, #7f5af0);
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* MAIN AREA */
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>📚 Study Planner</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/topics">Topics</a>
+        <a href="/analytics">Analytics</a>
+
+    </div>
+
+    <div class="main">
+
+        <div th:replace="${content}"></div>
+
+    </div>
+
+</body>
+
+</html>

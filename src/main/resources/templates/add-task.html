@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Add Study Task</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Segoe UI;
+            background: #f4f6fb;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg, #5f6de3, #7c4dff);
+            height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* MAIN AREA */
+
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        /* FORM CARD */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 500px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #5f6de3;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #4b57d1;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>📚TaskTutor</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/topics">Topics</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/logout"
+            style="margin-top:30px;background:rgba(255,0,0,0.3);padding:12px;border-radius:8px;">Logout</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <h1>Add Study Task</h1>
+
+        <div class="card">
+
+            <form action="/saveTask" method="post" th:object="${task}">
+
+                <label>Task Title</label>
+                <input type="text" th:field="*{title}" placeholder="Example: Revise Trees" required>
+
+                <label>Subject</label>
+                <input type="text" th:field="*{subject}" placeholder="Example: Data Structures" required>
+
+                <label>Priority</label>
+                <select th:field="*{priority}">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label>Status</label>
+                <select th:field="*{status}">
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <label>Task Date</label>
+                <input type="date" th:field="*{taskDate}">
+
+                <label>Start Time</label>
+                <input type="time" th:field="*{startTime}">
+
+                <label>End Time</label>
+                <input type="time" th:field="*{endTime}">
+
+                <label>Estimated Study Time (minutes)</label>
+                <input type="number" th:field="*{estimatedTime}" placeholder="Example: 60">
+
+                <label>Notes</label>
+                <textarea th:field="*{notes}" rows="4" placeholder="Example: Focus on tree traversals"></textarea>
+
+                <button type="submit">Save Task</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Notes</title>
+<style>
+body { margin:0; font-family:Segoe UI; background:#f4f6fb; display:flex; }
+.sidebar { width:240px; background:linear-gradient(180deg,#5f6de3,#7c4dff); height:100vh; color:white; padding:20px; }
+.sidebar a { display:block; color:white; text-decoration:none; padding:12px; border-radius:8px; margin-bottom:10px; }
+.main { flex:1; padding:40px; }
+.card { background:white; border-radius:12px; padding:24px; box-shadow:0 5px 15px rgba(0,0,0,0.08); }
+.task { padding:16px 0; border-bottom:1px solid #eee; }
+.task:last-child { border-bottom:none; }
+.meta { color:#666; font-size:14px; margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>Study Planner</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/topics">Topics</a>
+    <a href="/notes">Notes</a>
+    <a href="/review">Review</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/logout" style="margin-top:30px;background:rgba(255,0,0,0.3);padding:12px;border-radius:8px;">Logout</a>
+</div>
+<div class="main">
+    <h1>Task Notes</h1>
+    <div class="card">
+        <div th:if="${tasks.isEmpty()}">No notes available yet. Add a task first.</div>
+        <div class="task" th:each="task : ${tasks}">
+            <div class="meta">
+                <span th:text="${task.title}">Task</span>
+                -
+                <span th:text="${task.subject}">Subject</span>
+            </div>
+            <div th:text="${task.notes != null and !#strings.isEmpty(task.notes) ? task.notes : 'No notes added.'}">No notes added.</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

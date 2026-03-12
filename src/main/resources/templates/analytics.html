@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Study Analytics</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Segoe UI;
+            background: #f4f6fb;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg, #5f6de3, #7c4dff);
+            height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        /* FORM */
+
+        form {
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+        }
+
+        button {
+            background: #5f6de3;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #1a42a9;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>📚TaskTutor</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/topics">Topics</a>
+        <a href="/analytics">Analytics</a>
+
+        <a href="/logout" style="margin-top:30px;background:rgba(255,0,0,0.3);padding:12px;border-radius:8px;">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <h1>Study Analytics</h1>
+
+        <form action="/analytics" method="post">
+
+            Start Date:
+            <input type="date" name="startDate" required>
+
+            End Date:
+            <input type="date" name="endDate" required>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        <!-- RESULT TABLE -->
+
+        <table th:if="${tasks != null}">
+
+            <tr>
+                <th>Task</th>
+                <th>Subject</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Study Time (min)</th>
+                <th>Date</th>
+            </tr>
+
+            <tr th:each="task : ${tasks}">
+                <td th:text="${task.title}"></td>
+                <td th:text="${task.subject}"></td>
+                <td th:text="${task.priority}"></td>
+                <td th:text="${task.status}"></td>
+                <td th:text="${task.estimatedTime}"></td>
+                <td th:text="${task.taskDate}"></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

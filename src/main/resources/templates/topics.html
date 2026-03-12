@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Topics</title>
+    <style>
+        /* Styling to match your layout */
+        body {
+            margin: 0;
+            font-family: Segoe UI;
+            background: #f4f6fb;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg, #5f6de3, #7c4dff);
+            height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #1a42a9;
+            color: white;
+        }
+
+        .btn-complete {
+            background: #5f6de3;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .btn-delete {
+            background: #e55353;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .status-done {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>📚TaskTutor</h2>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/topics">Topics</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/logout"
+            style="margin-top:30px;background:rgba(255,0,0,0.3);padding:12px;border-radius:8px;">Logout</a>
+    </div>
+
+    <div class="main">
+        <h1>Study Topics</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="task : ${tasks}">
+                    <td th:text="${task.title}"></td>
+                    <td th:text="${task.subject}"></td>
+                    <td th:text="${task.priority}"></td>
+                    <td th:text="${task.status}"></td>
+                    <td th:text="${task.taskDate}"></td>
+                    <td>
+                        <a th:if="${task.status != 'Completed'}" th:href="@{'/completeTask/' + ${task.id}}"
+                            class="btn-complete">
+                            Mark Done
+                        </a>
+                        <span th:if="${task.status == 'Completed'}" class="status-done">
+                            Completed
+                        </span>
+                        <a th:href="@{/deleteTask/{id}(id=${task.id},redirectTo='topics')}" class="btn-delete"
+                            onclick="return confirm('Delete this task?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>
