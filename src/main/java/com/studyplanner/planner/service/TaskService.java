@@ -33,6 +33,9 @@ public class TaskService {
         taskRepository.deleteById(id);
     }
 
+    // Used when:
+    // marking completed
+    // deleting
     public Task getTaskById(Long id){
         return taskRepository.findById(id).orElse(null);
     }
